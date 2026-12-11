@@ -1,0 +1,4 @@
+apiVersion: v2
+name: frontend
+description: Frontend aplikacji F1 (nginx)
+version: 0.1.0

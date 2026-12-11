@@ -1,0 +1,7 @@
+replicas: 1
+
+image:
+  repository: 876277755986.dkr.ecr.eu-central-1.amazonaws.com/demo-webapp-webapp-repo-frontend
+  tag: latest
+
+port: 80
