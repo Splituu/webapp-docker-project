@@ -2,7 +2,8 @@ module "eks" {
   source  = "terraform-aws-modules/eks/aws"
   version = "~> 21.0"
 
-  name = "${var.project}-eks"
+  name               = "${var.project}-eks"
+  kubernetes_version = "1.37"
 
   endpoint_public_access = true
 
