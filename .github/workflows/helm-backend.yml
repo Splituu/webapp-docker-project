@@ -1,0 +1,31 @@
+name: Helm deploy backend
+
+on:
+    workflow_dispatch:
+        inputs:
+            image_tag:
+                description: "Wersja obrazu backendu, np. 1.0.0"
+                required: true
+
+permissions:
+    id-token: write
+    contents: read
+
+jobs:
+    deploy:
+        runs-on: ubuntu-latest
+        steps:
+          - name: Checkout code
+            uses: actions/checkout@v4
+
+          - name: Login to Amazon AWS
+            uses: aws-actions/configure-aws-credentials@v4
+            with:
+              role-to-assume: ${{ secrets.AWS_ROLE_ARN }}
+              aws-region: eu-central-1
+
+          - name: Connect to EKS
+            run: aws eks update-kubeconfig --name demo-webapp-eks --region eu-central-1
+
+          - name: Helm install backend
+            run: helm upgrade --install backend ./helm/backend --set image.tag=${{ inputs.image_tag }}

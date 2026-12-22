@@ -1,0 +1,4 @@
+apiVersion: v2
+name: backend
+description: Backend aplikacji F1 (FastAPI)
+version: 0.1.0
