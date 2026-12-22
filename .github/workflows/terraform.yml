@@ -39,6 +39,16 @@ jobs:
               working-directory: terraform
               run: terraform apply -auto-approve
 
+            # Najpierw usuwamy appki, żeby controller skasował ALB, inaczej destroy się zablokuje
+            - name: Remove apps from cluster
+              if: inputs.action == 'destroy'
+              continue-on-error: true
+              run: |
+                aws eks update-kubeconfig --name demo-webapp-eks --region eu-central-1
+                helm uninstall frontend
+                helm uninstall backend
+                sleep 60
+
             - name: Terraform destroy
               if: inputs.action == 'destroy'
               working-directory: terraform
